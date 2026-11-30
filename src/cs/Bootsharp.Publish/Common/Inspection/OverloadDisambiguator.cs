@@ -32,7 +32,7 @@ internal static class OverloadDisambiguator
             .Where(a => !baselineArgs.Contains(a.JSName))
             .Select(a => ToFirstUpper(a.Info.Name!))
             // if an overload has extra args — use their names as discriminator
-            .ToArray() is { Length: > 0 } extra ? extra : GetArgNames(m));
+            .ToArray() is var extra && extra.Length > 0 ? extra : GetArgNames(m));
     }
 
     private static IEnumerable<MethodMeta> FindAmbiguous (Dictionary<MethodMeta, string[]> args) => args
