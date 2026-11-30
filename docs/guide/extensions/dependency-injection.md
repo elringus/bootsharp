@@ -2,19 +2,18 @@
 
 When using [modules](/guide/interop-modules), it's convenient to use a dependency injection mechanism to automatically route generated module implementations for the services that needs them.
 
-Reference `Bootsharp.Inject` extension in the project configuration:
+The example below uses `Microsoft.Extensions.DependencyInjection`:
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net9.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
     </PropertyGroup>
 
     <ItemGroup>
         <PackageReference Include="Bootsharp" Version="*-*"/>
-        <PackageReference Include="Bootsharp.Inject" Version="*-*"/>
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="*"/>
     </ItemGroup>
 
@@ -25,7 +24,6 @@ Reference `Bootsharp.Inject` extension in the project configuration:
 
 ```csharp
 using Bootsharp;
-using Bootsharp.Inject;
 using Microsoft.Extensions.DependencyInjection;
 
 [assembly: Export(

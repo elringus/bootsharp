@@ -1,5 +1,4 @@
 using Bootsharp;
-using Bootsharp.Inject;
 using Microsoft.Extensions.DependencyInjection;
 
 // Application entry point for browser-wasm build target.

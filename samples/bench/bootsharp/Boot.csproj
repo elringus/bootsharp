@@ -7,7 +7,6 @@
 
     <ItemGroup>
         <PackageReference Include="Bootsharp" Version="*-*"/>
-        <PackageReference Include="Bootsharp.Inject" Version="*-*"/>
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="*"/>
     </ItemGroup>
 
