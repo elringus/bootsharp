@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
         <OutputType>Exe</OutputType>
@@ -7,6 +7,7 @@
         <RunAOTCompilation>true</RunAOTCompilation>
         <OptimizationPreference>Speed</OptimizationPreference>
         <WasmEnableSIMD>true</WasmEnableSIMD>
+        <WasmFingerprintAssets>false</WasmFingerprintAssets>
     </PropertyGroup>
 
     <ItemGroup>

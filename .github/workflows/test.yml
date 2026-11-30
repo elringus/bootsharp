@@ -17,7 +17,7 @@ jobs:
       - name: setup dotnet
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 10
+          dotnet-version: 11
       - uses: actions/setup-node@v6
         with:
           node-version: 26
@@ -30,9 +30,8 @@ jobs:
           bash ./.scripts/llvm.sh
           bash ./.scripts/pack.sh
           dotnet test /p:CollectCoverage=true /p:CoverletOutputFormat=opencover /p:ExcludeByAttribute=GeneratedCodeAttribute
-          cd ../js/test/cs
-          dotnet workload restore
-          cd ../..
+          cd ../js
+          dotnet workload install wasm-tools
           npm run compile-test
           npm run cover
       - name: upload coverage reports to Codecov
