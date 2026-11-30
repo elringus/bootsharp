@@ -61,7 +61,7 @@ describe("boot", () => {
     it("uses sharded globalization mode when sharded ICU resource is present", async () => {
         const { bootsharp, resources } = await setup();
         const load = (name: string) => {
-            const bytes = readFileSync(resolve(`test/cs/Test/bin/Debug/net10.0/browser-wasm/${name}`));
+            const bytes = readFileSync(resolve(`test/cs/Test/bin/Debug/net11.0/browser-wasm/${name}`));
             return { name, content: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) };
         };
         const icu = ["icudt_CJK.dat", "icudt_EFIGS.dat", "icudt_no_CJK.dat"].map(load);
