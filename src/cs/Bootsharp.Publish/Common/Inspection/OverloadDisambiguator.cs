@@ -48,7 +48,7 @@ internal static class OverloadDisambiguator
 
     private static MethodMeta ResolveBaseline (IReadOnlyList<MethodMeta> overloaded) => overloaded
         .OrderBy(m => m.Args.Count)
-        .ThenBy(m => string.Join("|", m.Args.Select(a => a.Value.Type.Clr.FullName)))
+        .ThenBy(m => string.Join("|", m.Args.Select(a => a.Value.Type.Clr.FullName)), StringComparer.Ordinal)
         .First();
 
     private static void Rename (SurfaceMeta srf, MethodMeta meth, string discriminator)
