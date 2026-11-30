@@ -1,12 +1,13 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <OutputType>Exe</OutputType>
         <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <RunAOTCompilation>true</RunAOTCompilation>
         <OptimizationPreference>Speed</OptimizationPreference>
         <WasmEnableSIMD>true</WasmEnableSIMD>
+        <WasmFingerprintAssets>false</WasmFingerprintAssets>
     </PropertyGroup>
 
     <ItemGroup>

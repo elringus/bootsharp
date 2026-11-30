@@ -6,18 +6,16 @@ namespace Bootsharp.Publish;
 /// </summary>
 internal sealed class ResourceGenerator (string entryAssemblyName, string packageName, bool debug, bool g11n, bool embed)
 {
+    private readonly string wasm = $"{packageName}.wasm";
     private readonly List<string> assemblies = [];
     private readonly List<string> symbols = [];
     private readonly List<string> pdb = [];
     private readonly List<string> icu = [];
-    private string wasm = null!;
 
     public string Generate (string buildDir, string debugDir)
     {
-        var wasmName = $"{packageName}.wasm";
-        foreach (var path in Directory.GetFiles(buildDir, "*.wasm").Order())
-            if (Path.GetFileName(path) == wasmName) wasm = wasmName;
-            else assemblies.Add(Path.GetFileName(path));
+        foreach (var path in Directory.GetFiles(buildDir, "*.dll").Order())
+            assemblies.Add(Path.GetFileName(path));
         if (g11n)
             foreach (var path in Directory.GetFiles(buildDir, "*.dat").Order())
                 icu.Add(Path.GetFileName(path));

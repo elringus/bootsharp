@@ -1,5 +1,4 @@
 using Bootsharp;
-using Bootsharp.Inject;
 using Microsoft.Extensions.DependencyInjection;
 
 [assembly: Import(typeof(IImported))]

@@ -4,7 +4,7 @@ set -e
 # Find the latest available version with:
 # nuget search "Microsoft.DotNet.ILCompiler.LLVM" -source "https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet-experimental/nuget/v3/index.json" -prerelease -take 1
 
-VERSION="10.0.0-rc.1.26117.1"
+VERSION="10.0.0-rc.1.26357.1"
 FEED="https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet-experimental/nuget/v3/flat2"
 PACKAGES=(
   "microsoft.dotnet.ilcompiler.llvm"

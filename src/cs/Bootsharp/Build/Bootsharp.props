@@ -38,6 +38,8 @@
         <WasmEmitSourceMap>true</WasmEmitSourceMap>
         <WasmNativeDebugSymbols>true</WasmNativeDebugSymbols>
         <NativeDebugSymbols>true</NativeDebugSymbols>
+        <SelfContained>true</SelfContained>
+        <UseMonoRuntime>true</UseMonoRuntime> <!-- CoreCLR is expected to become stable and default in .NET 12 -->
     </PropertyGroup>
 
     <PropertyGroup Condition="!$(BsDebug)">
