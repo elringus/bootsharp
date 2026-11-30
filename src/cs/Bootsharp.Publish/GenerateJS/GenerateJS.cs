@@ -40,7 +40,7 @@ public sealed class GenerateJS : Microsoft.Build.Utilities.Task
             if (LLVM) return Directory.GetFiles(InspectedDirectory, "*.dll").Order();
             // Assemblies in publish dir are trimmed and don't contain some data (eg, method arg names).
             // While the inspected dir contains extra assemblies we don't need in build. Hence the filtering.
-            var included = Directory.GetFiles(BuildDirectory, "*.wasm")
+            var included = Directory.GetFiles(BuildDirectory, "*.dll")
                 .Select(Path.GetFileNameWithoutExtension).ToHashSet();
             return Directory.GetFiles(InspectedDirectory, "*.dll").Order()
                 .Where(p => included.Contains(Path.GetFileNameWithoutExtension(p)));

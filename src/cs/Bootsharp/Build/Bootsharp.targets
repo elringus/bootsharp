@@ -86,8 +86,7 @@
     <Target Name="BootsharpJS" AfterTargets="$(BsPackAfter)">
 
         <PropertyGroup>
-            <BsBuildDir Condition="$(BsLlvm)">$(PublishDir)</BsBuildDir>
-            <BsBuildDir Condition="!$(BsLlvm)">$(WasmAppDir)/$(WasmRuntimeAssetsLocation)</BsBuildDir>
+            <BsBuildDir>$(PublishDir)</BsBuildDir>
             <BsBaseOutputPath>$(BaseOutputPath.Replace('\', '/'))</BsBaseOutputPath>
             <BootsharpPublishDirectory Condition="'$(BootsharpPublishDirectory)' == ''">$(BsBaseOutputPath)$(BootsharpName)</BootsharpPublishDirectory>
             <BootsharpPackageDirectory Condition="'$(BootsharpPackageDirectory)' == ''">$(MSBuildProjectDirectory)</BootsharpPackageDirectory>
@@ -102,6 +101,9 @@
             <BsSourceFiles Include="$(BsSourceDir)/**/*.*"/>
         </ItemGroup>
         <Copy SourceFiles="@(BsSourceFiles)" DestinationFolder="$(BsBuildDir)/%(RecursiveDir)"/>
+
+        <!-- When Mono relinks, replace the stock publish files with the relinked WASM and JS. -->
+        <Copy SourceFiles="@(WasmNativeAsset)" DestinationFolder="$(BsBuildDir)"/>
 
         <!-- Rename the native WASM binary to the configured Bootsharp name. -->
         <Move SourceFiles="$(BsBuildDir)/dotnet.native.wasm"
@@ -132,7 +134,7 @@
         <!-- Publish modules, binaries and type declarations. -->
         <ItemGroup>
             <BsModuleFiles Include="$(BsBuildDir)/**/*.mjs"/>
-            <BsWasmFiles Include="$(BsBuildDir)/*.wasm"/>
+            <BsBinaryFiles Include="$(BsBuildDir)/$(BootsharpName).wasm;$(BsBuildDir)/*.dll"/>
             <BsTypeFiles Include="$(BsBuildDir)/**/*.d.ts"/>
             <BsTypeFiles Include="$(BsBuildDir)/**/*.d.mts"/>
             <BsIcuFiles Include="$(BsBuildDir)/*.dat"/>
@@ -142,7 +144,7 @@
         </ItemGroup>
         <RemoveDir Directories="$(BootsharpBinariesDirectory)"/>
         <RemoveDir Directories="$(BootsharpPublishDirectory)"/>
-        <Copy Condition="!$(BsEmbed)" SourceFiles="@(BsWasmFiles)" DestinationFolder="$(BootsharpBinariesDirectory)"/>
+        <Copy Condition="!$(BsEmbed)" SourceFiles="@(BsBinaryFiles)" DestinationFolder="$(BootsharpBinariesDirectory)"/>
         <Copy Condition="!$(BsEmbed)" SourceFiles="@(BsIcuFiles)" DestinationFolder="$(BootsharpBinariesDirectory)"/>
         <Copy SourceFiles="@(BsDotNetFile)" DestinationFolder="$(BootsharpPublishDirectory)/dotnet"/>
         <Copy SourceFiles="@(BsRuntimeFile)" DestinationFolder="$(BootsharpPublishDirectory)/dotnet"/>

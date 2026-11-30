@@ -28,12 +28,6 @@ public class GenerateJSTest : TaskTest
         Task.Execute();
     }
 
-    protected override void AddAssembly (string assemblyName, params MockSource[] sources)
-    {
-        base.AddAssembly(assemblyName, sources);
-        Project.WriteFile(assemblyName[..^3] + "wasm", "");
-    }
-
     private GenerateJS CreateTask () => new() {
         BuildDirectory = Project.Root,
         DebugDirectory = Project.Root,

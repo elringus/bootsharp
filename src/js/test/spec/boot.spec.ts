@@ -87,7 +87,7 @@ describe("boot", () => {
         finally { global.fetch = fetch; }
         expect(Program.onMainInvoked).toHaveBeenCalled();
         expect(fetchSpy).toHaveBeenCalledWith("/bin/bootsharp.wasm");
-        expect(fetchSpy).toHaveBeenCalledWith("/bin/Bootsharp.Common.wasm");
+        expect(fetchSpy).toHaveBeenCalledWith("/bin/Bootsharp.Common.dll");
     });
     it("respects boot customs", async () => {
         const { bootsharp, resources, manifest } = await setup();
