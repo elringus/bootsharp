@@ -45,7 +45,7 @@ public class InspectionTest : GenerateJSTest
         var buildDir = $"{Project.Root}/build";
         Task.BuildDirectory = buildDir;
         Directory.CreateDirectory(buildDir);
-        File.WriteAllText($"{buildDir}/foo.wasm", "");
+        File.WriteAllText($"{buildDir}/foo.dll", "");
 
         foreach (var file in Directory.EnumerateFiles(Project.Root))
             File.WriteAllText($"{buildDir}/{Path.GetFileName(file)}", File.ReadAllText(file));
@@ -70,7 +70,7 @@ public class InspectionTest : GenerateJSTest
         var buildDir = $"{Project.Root}/build";
         Task.BuildDirectory = buildDir;
         Directory.CreateDirectory(buildDir);
-        File.WriteAllText($"{buildDir}/foo.wasm", "");
+        File.WriteAllText($"{buildDir}/foo.dll", "");
 
         foreach (var file in Directory.EnumerateFiles(Project.Root))
             File.WriteAllText($"{buildDir}/{Path.GetFileName(file)}", File.ReadAllText(file));

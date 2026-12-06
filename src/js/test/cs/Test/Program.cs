@@ -1,7 +1,6 @@
 global using static Test.Library.Assertions;
 using System;
 using Bootsharp;
-using Bootsharp.Inject;
 using Microsoft.Extensions.DependencyInjection;
 using Test.Library;
 

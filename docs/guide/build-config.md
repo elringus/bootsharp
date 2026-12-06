@@ -15,7 +15,7 @@ Below is an example configuration, which will make Bootsharp name the compiled m
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
         <BootsharpName>backend</BootsharpName>
         <BootsharpPackageDirectory>$(SolutionDir)</BootsharpPackageDirectory>

@@ -1,4 +1,4 @@
-import { RuntimeConfig, Asset, WasmAsset, AssemblyAsset, IcuAsset, PdbAsset, SymbolsAsset, ModuleAsset } from "./dotnet/index.mjs";
+import type { RuntimeConfig, JsAsset } from "./dotnet/index.mjs";
 import { BinaryResource, BootResources, manifest } from "./resources.mjs";
 import * as nativeModule from "./dotnet/dotnet.native.js";
 import * as runtimeModule from "./dotnet/dotnet.runtime.js";
@@ -7,39 +7,26 @@ import * as runtimeModule from "./dotnet/dotnet.runtime.js";
 export function buildConfig(resources: BootResources): RuntimeConfig {
     return {
         resources: {
-            wasmNative: [resolveAsset<WasmAsset>({ name: manifest.wasm, content: resources.wasm })],
+            wasmNative: [resolveAsset({ name: manifest.wasm, content: resources.wasm })],
             jsModuleNative: [resolveModule("dotnet.native.js", nativeModule)],
             jsModuleRuntime: [resolveModule("dotnet.runtime.js", runtimeModule)],
-            assembly: resources.assemblies?.map(resolveAsset<AssemblyAsset>),
-            icu: resources.icu?.map(resolveAsset<IcuAsset>),
-            wasmSymbols: resources.symbols?.map(resolveSymbols),
-            pdb: resources.pdb?.map(resolveAsset<PdbAsset>)
+            assembly: resources.assemblies?.map(resolveAsset),
+            icu: resources.icu?.map(resolveAsset),
+            wasmSymbols: resources.symbols?.map(resolveAsset),
+            pdb: resources.pdb?.map(resolveAsset)
         },
         mainAssemblyName: manifest.entryAssemblyName,
         globalizationMode: resolveGlobalizationMode(),
         debugLevel: resources.symbols ? -1 : undefined
     };
 
-    function resolveModule(name: string, exports: unknown): ModuleAsset {
+    function resolveModule(name: string, exports: unknown): JsAsset {
         return { name, moduleExports: exports };
     }
 
-    function resolveAsset<T extends Asset>(res: BinaryResource): T {
+    function resolveAsset(res: BinaryResource) {
         const buffer = resolveBinary(res.content);
-        return { name: res.name, virtualPath: res.name, buffer } as Asset as T;
-    }
-
-    function resolveSymbols(res: BinaryResource): SymbolsAsset {
-        // Use 'resolveAsset<SymbolsAsset>()' once https://github.com/dotnet/runtime/pull/127087 is merged.
-        const txt = new TextDecoder("utf-8").decode(resolveBinary(res.content));
-        return {
-            name: res.name,
-            pendingDownload: {
-                name: res.name,
-                url: res.name,
-                response: Promise.resolve(new Response(txt, { status: 200 }))
-            }
-        };
+        return { name: res.name, virtualPath: res.name, buffer };
     }
 
     function resolveGlobalizationMode(): RuntimeConfig["globalizationMode"] {

@@ -18,7 +18,7 @@ jobs:
         id: dotnet
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 10
+          dotnet-version: 11
       - uses: actions/setup-node@v6
         with:
           node-version: 26
