@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://bootsharp.com" target="_blank" rel="noopener noreferrer">
+  <a href="https://sharp.elringus.com" target="_blank" rel="noopener noreferrer">
     <img width="200" src="https://raw.githubusercontent.com/elringus/bootsharp/main/docs/public/favicon.svg" alt="Bootsharp">
   </a>
 </p>
@@ -38,7 +38,7 @@ Facilitating high-level interoperation between C# and TypeScript, Bootsharp lets
 
 ## 🎬 Get Started
 
-https://bootsharp.com/guide
+https://sharp.elringus.com/guide/
 
 ---
 
